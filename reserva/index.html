@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserva de data – 3S Moments</title>
+<meta name="description" content="Solicite a reserva da sua data com a 3S Moments – fotografia em Campo Grande, MS.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f1; --card:#ffffff; --ink:#1c1c1c; --muted:#6f6b66; --line:#e4e0d9;
+  --soft:#efebe4; --accent:#1c1c1c; --ok:#3d6b4f; --err:#a3402f;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:40px;width:auto;display:none}
+.wordmark{font-family:var(--serif);font-size:28px;font-weight:600;letter-spacing:.5px}
+.wordmark span{font-weight:500;color:var(--muted)}
+.tag{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:28px 0 40px}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,5vw,60px);line-height:1.05;margin:0 0 18px}
+.hero p{color:var(--muted);margin:0 0 12px;max-width:520px}
+.hero .note{font-size:14px;border-left:2px solid var(--ink);padding-left:12px;margin-top:22px;color:var(--ink)}
+.hero figure{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:var(--soft)}
+.hero figure img{width:100%;height:100%;object-fit:cover;display:block}
+.btn{display:inline-block;text-decoration:none;appearance:none;border:1px solid var(--ink);background:var(--ink);color:#fff;font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:16px 26px;border-radius:2px;cursor:pointer;transition:opacity .2s}
+.btn:hover{opacity:.85}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.opt:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:36px clamp(20px,4vw,48px);margin-bottom:60px}
+.progress{display:flex;gap:6px;margin-bottom:10px}
+.progress i{flex:1;height:3px;background:var(--line);border-radius:2px;transition:background .3s}
+.progress i.on{background:var(--ink)}
+.stepinfo{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
+.step h2{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.15;margin:0 0 6px}
+.step .lead{color:var(--muted);margin:0 0 26px}
+.step{display:none}
+.step.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 20px}
+.grid .full{grid-column:1/-1}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 20px}
+label.f{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+label.f small{color:var(--muted);font-weight:400}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:2px;padding:13px 14px;transition:border-color .2s}
+textarea{min-height:96px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:#c9c3ba}
+.invalid input,.invalid select,.invalid textarea{border-color:var(--err)}
+.err{display:none;color:var(--err);font-size:12.5px;margin-top:5px}
+.invalid .err{display:block}
+
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.opt{position:relative;border:1px solid var(--line);border-radius:2px;padding:18px 16px;cursor:pointer;background:#fff;transition:border-color .2s,background .2s}
+.opt:hover{border-color:#bdb6ab}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt.sel{border-color:var(--ink);background:var(--soft)}
+.opt .t{font-weight:600}
+.opt .d{font-size:13.5px;color:var(--muted);margin-top:4px}
+.pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.pk .opt{padding:22px}
+.pk .price{font-family:var(--serif);font-size:28px;margin:10px 0 4px}
+.pk ul{list-style:none;padding:0;margin:10px 0 0;font-size:14px;color:var(--muted)}
+.pk li{padding:4px 0;border-top:1px solid var(--line)}
+.pk li:first-child{border-top:0}
+
+.notice{background:var(--soft);border-left:2px solid var(--ink);padding:14px 16px;font-size:14.5px;margin:22px 0 0}
+.paydata{white-space:pre-line;font-size:14.5px;margin-top:14px;display:none}
+.paydata.on{display:block}
+
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px}
+.summary div{padding:12px 0;border-bottom:1px solid var(--line)}
+.summary dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.summary dd{margin:3px 0 0;font-weight:500;word-break:break-word}
+.check{display:flex;gap:12px;align-items:flex-start;margin-top:24px;font-size:14.5px}
+.check input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--ink)}
+.done{text-align:center;padding:30px 0 10px}
+.done h2{font-family:var(--serif);font-weight:500;font-size:40px;margin:0 0 12px}
+.done p{color:var(--muted);max-width:520px;margin:0 auto 26px}
+.status{font-size:14px;margin-top:14px;text-align:center;color:var(--muted)}
+.status.e{color:var(--err)}
+footer{padding:10px 0 40px;text-align:center;font-size:13px;color:var(--muted)}
+footer .slogan{font-family:var(--serif);font-size:18px;color:var(--ink);margin-bottom:6px}
+.hp{position:absolute;left:-9999px}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;gap:26px;padding-top:6px}
+  .hero figure{aspect-ratio:16/11;order:-1}
+  .grid,.grid3,.summary{grid-template-columns:1fr}
+  .panel{padding:26px 18px}
+  .nav .btn{flex:1;padding:16px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#" aria-label="3S Moments">
+      <img id="logo" src="logo.png" alt="3S Moments" onload="this.style.display='block';document.querySelector('.wordmark').style.display='none'" onerror="this.remove()">
+      <span class="wordmark">3S <span>Moments</span></span>
+    </a>
+    <span class="tag">Campo Grande · MS</span>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Vamos reservar seu momento?</h1>
+      <p>Será um prazer registrar esse momento especial. Preencha os dados abaixo para solicitar sua reserva de data.</p>
+      <p class="note">Após o envio das informações, nossa equipe entrará em contato para confirmar os detalhes, apresentar as condições de pagamento e formalizar sua contratação.</p>
+      <p style="margin-top:26px"><a class="btn" href="#form">Começar</a></p>
+    </div>
+    <figure><img src="capa.jpg" alt="Casal fotografado pela 3S Moments" loading="eager"></figure>
+  </section>
+
+  <form class="panel" id="form" novalidate autocomplete="on">
+    <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="stepinfo"><span id="stepName">Serviço</span><span id="stepCount">Etapa 1 de 6</span></div>
+    <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <!-- 1 -->
+    <section class="step" data-name="Serviço">
+      <h2>Qual momento vamos registrar?</h2>
+      <p class="lead">Escolha o tipo de serviço.</p>
+      <div class="opts" id="servicos" role="radiogroup" aria-label="Serviço"></div>
+      <div class="field" data-req="servico"><span class="err">Escolha um serviço para continuar.</span></div>
+    </section>
+
+    <!-- 2 -->
+    <section class="step" data-name="Pacote">
+      <h2>Escolha o pacote</h2>
+      <p class="lead" id="pacoteLead">Pacotes disponíveis para o serviço escolhido.</p>
+      <div class="pk" id="pacotes" role="radiogroup" aria-label="Pacote"></div>
+      <div class="field" data-req="pacote"><span class="err">Escolha um pacote ou a opção “Ainda não escolhi”.</span></div>
+    </section>
+
+    <!-- 3 -->
+    <section class="step" data-name="Seus dados">
+      <h2>Seus dados</h2>
+      <p class="lead">Usamos essas informações apenas para o atendimento e o contrato.</p>
+      <div class="grid">
+        <div class="field full"><label class="f" for="nome">Nome completo</label><input id="nome" name="nome" autocomplete="name" required><span class="err">Informe seu nome completo.</span></div>
+        <div class="field"><label class="f" for="doc">CPF ou CNPJ</label><input id="doc" name="doc" inputmode="numeric" required data-mask="doc"><span class="err">CPF ou CNPJ inválido.</span></div>
+        <div class="field"><label class="f" for="nascimento">Data de nascimento</label><input id="nascimento" name="nascimento" type="date" required><span class="err">Informe sua data de nascimento.</span></div>
+        <div class="field"><label class="f" for="whatsapp">Telefone / WhatsApp</label><input id="whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel" required data-mask="tel" placeholder="(67) 99999-9999"><span class="err">Informe um telefone válido com DDD.</span></div>
+        <div class="field"><label class="f" for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err">Informe um e-mail válido.</span></div>
+        <div class="field"><label class="f" for="instagram">Instagram <small>(opcional)</small></label><input id="instagram" name="instagram" placeholder="@seuperfil"></div>
+        <div class="field"><label class="f" for="cep">CEP</label><input id="cep" name="cep" inputmode="numeric" autocomplete="postal-code" required data-mask="cep"><span class="err">Informe um CEP válido.</span></div>
+        <div class="field full"><label class="f" for="endereco">Endereço</label><input id="endereco" name="endereco" autocomplete="address-line1" required><span class="err">Informe o endereço.</span></div>
+        <div class="field"><label class="f" for="numero">Número</label><input id="numero" name="numero" required><span class="err">Informe o número.</span></div>
+        <div class="field"><label class="f" for="complemento">Complemento <small>(se houver)</small></label><input id="complemento" name="complemento"></div>
+        <div class="field"><label class="f" for="bairro">Bairro</label><input id="bairro" name="bairro" required><span class="err">Informe o bairro.</span></div>
+        <div class="field"><label class="f" for="cidade">Cidade</label><input id="cidade" name="cidade" autocomplete="address-level2" required><span class="err">Informe a cidade.</span></div>
+        <div class="field"><label class="f" for="uf">Estado</label>
+          <select id="uf" name="uf" required><option value="">Selecione</option></select><span class="err">Selecione o estado.</span></div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="step" data-name="Evento">
+      <h2>Sobre o evento</h2>
+      <p class="lead">Conte os detalhes do seu momento.</p>
+      <div class="grid">
+        <div class="field"><label class="f" for="data">Data desejada</label><input id="data" name="data" type="date" required><span class="err">Escolha uma data a partir de hoje.</span></div>
+        <div class="field"><label class="f" for="tipo">Tipo de evento</label><input id="tipo" name="tipo" required><span class="err">Informe o tipo de evento.</span></div>
+        <div class="field"><label class="f" for="inicio">Horário de início</label><input id="inicio" name="inicio" type="time" required><span class="err">Informe o horário de início.</span></div>
+        <div class="field"><label class="f" for="termino">Horário de término</label><input id="termino" name="termino" type="time" required><span class="err">Informe o horário de término.</span></div>
+        <div class="field full"><label class="f" for="nomeEvento">Nome do evento ou do aniversariante</label><input id="nomeEvento" name="nomeEvento" required><span class="err">Informe o nome do evento.</span></div>
+        <div class="field"><label class="f" for="local">Local do evento</label><input id="local" name="local" placeholder="Ex.: nome do salão, igreja, parque" required><span class="err">Informe o local.</span></div>
+        <div class="field"><label class="f" for="convidados">Convidados / participantes <small>(aprox.)</small></label><input id="convidados" name="convidados" type="number" min="1" inputmode="numeric" required><span class="err">Informe uma quantidade aproximada.</span></div>
+        <div class="field full"><label class="f" for="enderecoEvento">Endereço completo do evento</label><input id="enderecoEvento" name="enderecoEvento" required><span class="err">Informe o endereço do evento.</span></div>
+        <div class="field full"><label class="f" for="especiais">Momentos especiais que deseja registrar <small>(opcional)</small></label><textarea id="especiais" name="especiais" placeholder="Ex.: entrada da noiva, parabéns, homenagem aos avós…"></textarea></div>
+        <div class="field full"><label class="f" for="obs">Observações <small>(opcional)</small></label><textarea id="obs" name="obs"></textarea></div>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="step" data-name="Pagamento">
+      <h2>Forma de pagamento</h2>
+      <p class="lead">Escolha como prefere pagar. Os detalhes são confirmados no atendimento.</p>
+      <div class="opts" id="pagamentos" role="radiogroup" aria-label="Forma de pagamento"></div>
+      <div class="field" data-req="pagamento"><span class="err">Escolha uma forma de pagamento.</span></div>
+      <div class="paydata" id="paydata"></div>
+      <p class="notice">A data somente será considerada oficialmente reservada após a confirmação do pagamento e a formalização da contratação.</p>
+    </section>
+
+    <!-- 6 -->
+    <section class="step" data-name="Confirmação">
+      <h2>Confira sua solicitação</h2>
+      <p class="lead">Revise os dados antes de enviar.</p>
+      <dl class="summary" id="resumo"></dl>
+      <div class="field" data-req="aceite">
+        <label class="check"><input type="checkbox" id="aceite" name="aceite">
+          <span>Li e aceito a <a href="#" id="verPolitica">política de privacidade</a> e autorizo a 3S Moments a utilizar meus dados exclusivamente para atendimento, elaboração de contrato e prestação do serviço.</span></label>
+        <span class="err">É preciso aceitar para enviar.</span>
+      </div>
+      <div class="notice" id="politica" hidden>
+        <strong>Política de privacidade (resumo).</strong> Os dados informados são usados apenas para atendimento, contrato e realização do serviço contratado. Não vendemos nem compartilhamos seus dados com terceiros. Eles ficam armazenados de forma privada, com acesso restrito à 3S Moments. Você pode pedir a correção ou exclusão dos seus dados a qualquer momento pelo WhatsApp ou e-mail da empresa, conforme a LGPD (Lei 13.709/2018).
+      </div>
+    </section>
+
+    <section class="step" data-name="Enviado" id="stepDone">
+      <div class="done">
+        <h2>Solicitação enviada com sucesso!</h2>
+        <p>Obrigado por escolher a 3S Moments. Recebemos suas informações e entraremos em contato pelo WhatsApp para dar continuidade à sua reserva.</p>
+        <a class="btn" id="btnZap" href="#" target="_blank" rel="noopener">Falar com a 3S Moments no WhatsApp</a>
+      </div>
+    </section>
+
+    <div class="nav" id="nav">
+      <button type="button" class="btn ghost" id="voltar">Voltar</button>
+      <button type="button" class="btn" id="avancar">Continuar</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </form>
+
+  <footer>
+    <div class="slogan">Transformando momentos em histórias.</div>
+    3S Moments · Fotografia · Campo Grande – MS
+  </footer>
+</div>
+
+<script>
+/* ===== Configuração ===== */
+// Endereço do Apps Script publicado (planilha da 3S Moments). Fica vazio até a planilha ser conectada.
+const SCRIPT_URL = "";
+const PADRAO = {
+  whatsapp: "5567991792818",
+  servicos: ["Casamentos","Casamento no cartório","Aniversários e festas","Ensaios fotográficos","Ensaios de casal",
+             "Ensaios femininos","Ensaios de família","Fotografia corporativa","Eventos empresariais","Outros eventos"],
+  pacotes: [], pagamentos: ["PIX","Cartão de crédito","Cartão de débito","Transferência bancária"], dadosPagamento: {}
+};
+const UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ");
+const KEY = "3s-reserva-rascunho";
+const store = { get(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return {}}},
+  set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}, clear(){try{localStorage.removeItem(KEY)}catch(e){}} };
+
+let cfg = PADRAO, step = 0, enviando = false;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const steps = $$(".step").filter(s => s.id !== "stepDone");
+const state = Object.assign({servico:"",pacote:"",pagamento:""}, store.get());
+
+/* ===== Máscaras e validações ===== */
+const dig = v => (v||"").replace(/\D/g,"");
+const masks = {
+  tel: v => { v = dig(v).slice(0,11); if (!v) return "";
+    if (v.length<=2) return "("+v; const a=v.slice(0,2), r=v.slice(2);
+    if (r.length<=4) return `(${a}) ${r}`; const corte = v.length===11 ? 5 : 4;
+    return `(${a}) ${r.slice(0,corte)}-${r.slice(corte)}`; },
+  cep: v => dig(v).slice(0,8).replace(/(\d{5})(\d{1,3})/,"$1-$2"),
+  doc: v => { v = dig(v).slice(0,14);
+    return v.length<=11 ? v.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2")
+      : v.replace(/^(\d{2})(\d)/,"$1.$2").replace(/^(\d{2})\.(\d{3})(\d)/,"$1.$2.$3").replace(/\.(\d{3})(\d)/,".$1/$2").replace(/(\d{4})(\d)/,"$1-$2"); }
+};
+function cpfOk(c){ if(c.length!==11||/^(\d)\1+$/.test(c)) return false;
+  for(let t=9;t<11;t++){let s=0;for(let i=0;i<t;i++) s+=c[i]*((t+1)-i); if(((s*10)%11)%10!=c[t]) return false;} return true; }
+function cnpjOk(c){ if(c.length!==14||/^(\d)\1+$/.test(c)) return false;
+  const calc=n=>{let s=0,p=n-7;for(let i=0;i<n;i++){s+=c[i]*p--;if(p<2)p=9}const r=s%11;return r<2?0:11-r};
+  return calc(12)==c[12]&&calc(13)==c[13]; }
+const hoje = () => { const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
+const checks = {
+  nome: v => v.trim().split(/\s+/).length>=2,
+  doc: v => { const d=dig(v); return d.length===11?cpfOk(d):cnpjOk(d); },
+  whatsapp: v => dig(v).length>=10,
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+  cep: v => dig(v).length===8,
+  nascimento: v => !!v && v < hoje(),
+  data: v => !!v && v >= hoje(),
+  convidados: v => +v>0
+};
+
+/* ===== Montagem das opções ===== */
+function opt(group, value, title, desc, extra){
+  const sel = state[group]===value ? " sel" : "";
+  return `<label class="opt${sel}"><input type="radio" name="${group}" value="${esc(value)}" ${sel?"checked":""}>
+    <div class="t">${esc(title)}</div>${desc?`<div class="d">${esc(desc)}</div>`:""}${extra||""}</label>`;
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function brl(v){ const n = Number(String(v).replace(/[^\d,.-]/g,"").replace(/\.(?=\d{3})/g,"").replace(",","."));
+  return isFinite(n)&&String(v).trim()!=="" ? n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}) : String(v||""); }
+
+function renderServicos(){ $("#servicos").innerHTML = cfg.servicos.map(s => opt("servico", s, s)).join(""); }
+function renderPacotes(){
+  const lista = cfg.pacotes.filter(p => p.servico === state.servico);
+  $("#pacoteLead").textContent = lista.length ? `Pacotes para ${state.servico}.` : `Os pacotes de ${state.servico || "este serviço"} são montados sob medida no atendimento.`;
+  const html = lista.map(p => {
+    const itens = [p.cobertura && `Cobertura: ${p.cobertura}`, p.fotografos && `Fotógrafos: ${p.fotografos}`,
+      p.entrega && `Entrega: ${p.entrega}`, p.videos && `Vídeo: ${p.videos}`, p.condicoes && `Pagamento: ${p.condicoes}`].filter(Boolean);
+    const preco = p.valor ? `<div class="price">${esc(brl(p.valor))}</div>` : "";
+    return opt("pacote", p.nome, p.nome, "", preco + (itens.length?`<ul>${itens.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:""));
+  });
+  html.push(opt("pacote", "Ainda não escolhi meu pacote", "Ainda não escolhi meu pacote", "Vamos montar juntos no atendimento."));
+  $("#pacotes").innerHTML = html.join("");
+  if (state.pacote && !lista.some(p=>p.nome===state.pacote) && state.pacote!=="Ainda não escolhi meu pacote") state.pacote="";
+}
+function renderPagamentos(){ $("#pagamentos").innerHTML = cfg.pagamentos.map(p => opt("pagamento", p, p)).join(""); mostrarDadosPag(); }
+function mostrarDadosPag(){
+  const box = $("#paydata"), t = cfg.dadosPagamento[state.pagamento];
+  box.textContent = t || ""; box.classList.toggle("on", !!t);
+}
+
+/* ===== Navegação ===== */
+function ir(n){
+  step = n;
+  steps.forEach((s,i)=>s.classList.toggle("on", i===n));
+  $$(".progress i").forEach((b,i)=>b.classList.toggle("on", i<=n));
+  $("#stepName").textContent = steps[n].dataset.name;
+  $("#stepCount").textContent = `Etapa ${n+1} de ${steps.length}`;
+  $("#voltar").style.visibility = n ? "visible" : "hidden";
+  $("#avancar").textContent = n === steps.length-1 ? "Enviar solicitação de reserva" : "Continuar";
+  if (n===1) renderPacotes();
+  if (n===5) renderResumo();
+  state._step = n; salvar();
+}
+function validar(n){
+  let ok = true; const sec = steps[n];
+  sec.querySelectorAll(".field").forEach(f => {
+    let bad = false; const req = f.dataset.req;
+    if (req === "aceite") bad = !$("#aceite").checked;
+    else if (req) bad = !state[req];
+    else { const el = f.querySelector("input,select,textarea"); if (!el || !el.required) return;
+      const v = el.value; bad = !v.trim() || (checks[el.id] && !checks[el.id](v)); }
+    f.classList.toggle("invalid", bad); if (bad) ok = false;
+  });
+  if (!ok){ const first = sec.querySelector(".invalid input,.invalid select,.invalid textarea") || sec.querySelector(".invalid");
+    first && first.scrollIntoView({behavior:"smooth",block:"center"}); first && first.focus && first.focus({preventScroll:true}); }
+  return ok;
+}
+
+/* ===== Rascunho (não perde ao atualizar) ===== */
+function coletar(){ $$("#form input[name],#form select[name],#form textarea[name]").forEach(el=>{
+  if (el.type==="radio" || el.name==="site" || el.name==="aceite") return; state[el.name]=el.value; }); }
+function salvar(){ coletar(); store.set(state); }
+function restaurar(){ $$("#form input[name],#form select[name],#form textarea[name]").forEach(el=>{
+  if (el.type==="radio"||el.type==="checkbox"||el.name==="site") return; if (state[el.name]!=null) el.value = state[el.name]; }); }
+
+/* ===== Resumo e envio ===== */
+function renderResumo(){
+  coletar();
+  const pk = cfg.pacotes.find(p=>p.servico===state.servico && p.nome===state.pacote);
+  const end = [state.endereco, state.numero, state.complemento, state.bairro, `${state.cidade}/${state.uf}`].filter(Boolean).join(", ");
+  const dataBR = state.data ? state.data.split("-").reverse().join("/") : "";
+  const itens = [["Serviço",state.servico],["Pacote",state.pacote],["Valor", pk&&pk.valor ? brl(pk.valor) : "A combinar"],
+    ["Forma de pagamento",state.pagamento],["Nome",state.nome],["CPF/CNPJ",state.doc],["WhatsApp",state.whatsapp],["E-mail",state.email],
+    ["Endereço",end],["Data do evento",`${dataBR} · ${state.inicio||""} às ${state.termino||""}`],["Evento",`${state.tipo} – ${state.nomeEvento}`],
+    ["Local",`${state.local} – ${state.enderecoEvento}`]];
+  $("#resumo").innerHTML = itens.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v||"—")}</dd></div>`).join("");
+}
+function linkZap(){
+  const dataBR = state.data ? state.data.split("-").reverse().join("/") : "";
+  const msg = `Olá, 3S Moments! Sou ${state.nome} e acabei de enviar a solicitação de reserva para ${state.servico} no dia ${dataBR}.`;
+  return `https://wa.me/${dig(cfg.whatsapp)}?text=${encodeURIComponent(msg)}`;
+}
+async function enviar(){
+  if (enviando) return; enviando = true;
+  const st = $("#status"); st.className="status"; st.textContent = "Enviando…"; $("#avancar").disabled = true;
+  coletar();
+  const pk = cfg.pacotes.find(p=>p.servico===state.servico && p.nome===state.pacote);
+  const dados = Object.assign({}, state, { valor: pk&&pk.valor ? brl(pk.valor) : "A combinar", aceite: "sim",
+    site: $("input[name=site]").value, enviadoEm: new Date().toISOString() });
+  delete dados._step;
+  try {
+    if (!SCRIPT_URL) throw new Error("sem-planilha");
+    const r = await fetch(SCRIPT_URL, { method:"POST", body: JSON.stringify(dados), headers:{"Content-Type":"text/plain;charset=utf-8"} });
+    const j = await r.json().catch(()=>({ok:true}));
+    if (!j.ok && !j.duplicado) throw new Error(j.erro || "falha");
+    concluir();
+  } catch (e) {
+    enviando = false; $("#avancar").disabled = false; st.className = "status e";
+    st.innerHTML = e.message === "sem-planilha"
+      ? "O formulário ainda está em configuração. Por favor, envie sua solicitação pelo WhatsApp."
+      : "Não conseguimos enviar agora. Verifique sua internet e tente novamente, ou fale conosco pelo WhatsApp.";
+    const a = document.createElement("a"); a.href = linkZap(); a.target="_blank"; a.rel="noopener"; a.textContent=" Abrir WhatsApp"; st.appendChild(a);
+  }
+}
+function concluir(){
+  $("#btnZap").href = linkZap();
+  store.clear();
+  steps.forEach(s=>s.classList.remove("on")); $("#stepDone").classList.add("on");
+  $("#nav").style.display="none"; $(".stepinfo").style.visibility="hidden"; $$(".progress i").forEach(b=>b.classList.add("on"));
+  $("#status").textContent=""; $("#form").scrollIntoView({behavior:"smooth"});
+}
+
+/* ===== Eventos ===== */
+$("#form").addEventListener("change", e => {
+  const t = e.target;
+  if (t.type === "radio") { state[t.name] = t.value;
+    t.closest(".opts,.pk").querySelectorAll(".opt").forEach(o=>o.classList.toggle("sel", o.contains(t)));
+    t.closest(".step").querySelector(`[data-req="${t.name}"]`)?.classList.remove("invalid");
+    if (t.name==="servico") { state.pacote=""; if (!$("#tipo").value) $("#tipo").value = t.value; }
+    if (t.name==="pagamento") mostrarDadosPag(); }
+  salvar();
+});
+$("#form").addEventListener("input", e => {
+  const el = e.target, m = el.dataset.mask;
+  if (m) el.value = masks[m](el.value);
+  el.closest(".field")?.classList.remove("invalid");
+  if (el.id==="cep" && dig(el.value).length===8) buscarCep(dig(el.value));
+  salvar();
+});
+$("#aceite").addEventListener("change", ()=> $("[data-req=aceite]").classList.remove("invalid"));
+$("#verPolitica").addEventListener("click", e => { e.preventDefault(); const p=$("#politica"); p.hidden=!p.hidden; });
+$("#voltar").addEventListener("click", ()=> { ir(Math.max(0, step-1)); $("#form").scrollIntoView({behavior:"smooth"}); });
+$("#avancar").addEventListener("click", ()=> {
+  if (!validar(step)) return;
+  if (step === steps.length-1) return enviar();
+  ir(step+1); $("#form").scrollIntoView({behavior:"smooth"});
+});
+async function buscarCep(c){
+  try { const r = await fetch(`https://viacep.com.br/ws/${c}/json/`); const j = await r.json(); if (j.erro) return;
+    const set=(id,v)=>{ if(v && !$("#"+id).value){ $("#"+id).value=v; $("#"+id).closest(".field").classList.remove("invalid"); } };
+    set("endereco", j.logradouro); set("bairro", j.bairro); set("cidade", j.localidade); set("uf", j.uf); salvar();
+    if (j.logradouro) $("#numero").focus();
+  } catch(e){}
+}
+
+/* ===== Início ===== */
+(async function(){
+  $("#uf").insertAdjacentHTML("beforeend", UFS.map(u=>`<option>${u}</option>`).join(""));
+  $("#data").min = hoje(); $("#nascimento").max = hoje();
+  if (SCRIPT_URL) {
+    try { const r = await fetch(SCRIPT_URL + "?acao=config"); const j = await r.json();
+      if (j && j.servicos && j.servicos.length) cfg = Object.assign({}, PADRAO, j);
+    } catch(e) {}
+  }
+  renderServicos(); renderPagamentos(); restaurar();
+  ir(Math.min(state._step||0, steps.length-1));
+})();
+</script>
+</body>
+</html>
