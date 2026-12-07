@@ -1,0 +1,18 @@
+{
+ "nome": "3S – Criativo Aniversário – WhatsApp",
+ "objetivo_texto": "Mensagens no WhatsApp",
+ "imagem": "feed_aniversario.jpg",
+ "texto": "Vai ter aniversário? 🎂📸 A 3S _moments registra as risadas, os convidados e cada detalhe da festa, com fotos em alta resolução e entrega digital rápida. Toque em Enviar mensagem e peça seu orçamento pelo WhatsApp!",
+ "orcamento_diario_centavos": 1000,
+ "duracao_dias": 7,
+ "resultado_esperado": "Conversas no WhatsApp pedindo orçamento; comparar custo por conversa entre os 3 criativos e com a Propaganda Eventos (R$11,89)",
+ "publico": {
+  "latitude": -20.4697,
+  "longitude": -54.6201,
+  "raio_km": 60,
+  "local_texto": "Campo Grande – MS + 60 km",
+  "descricao": "(público amplo)",
+  "idade_min": 22,
+  "idade_max": 50
+ }
+}
