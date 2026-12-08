@@ -1,0 +1,18 @@
+{
+ "nome": "3S – Criativo Chá Revelação – WhatsApp",
+ "objetivo_texto": "Mensagens no WhatsApp",
+ "imagem": "feed_cha_revelacao.jpg",
+ "texto": "Vai ter chá revelação? 💙💗 Cobertura fotográfica de até 4 horas, com fotos editadas da revelação, da família e da decoração, por R$ 399,99. Toque em Enviar mensagem e reserve sua data pelo WhatsApp!",
+ "orcamento_diario_centavos": 1000,
+ "duracao_dias": 7,
+ "resultado_esperado": "Conversas no WhatsApp pedindo orçamento; comparar custo por conversa entre os 3 criativos",
+ "publico": {
+  "idade_min": 20,
+  "idade_max": 45,
+  "descricao": "(público amplo)",
+  "local_texto": "Campo Grande – MS + 60 km",
+  "latitude": -20.4697,
+  "longitude": -54.6201,
+  "raio_km": 60
+ }
+}
