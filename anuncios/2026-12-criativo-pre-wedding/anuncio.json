@@ -1,0 +1,18 @@
+{
+ "nome": "3S – Criativo Pré-Wedding – WhatsApp",
+ "objetivo_texto": "Mensagens no WhatsApp",
+ "imagem": "pre_wedding.jpg",
+ "texto": "Vão se casar? 💍 Eternize essa fase com um Ensaio Pré-Wedding no Parque das Nações Indígenas: 1 hora de ensaio fotográfico com a 3S _moments. Vagas limitadas! Toque em Enviar mensagem e garanta sua data pelo WhatsApp.",
+ "orcamento_diario_centavos": 1000,
+ "duracao_dias": 7,
+ "resultado_esperado": "Conversas no WhatsApp pedindo orçamento; comparar custo por conversa entre os 3 criativos",
+ "publico": {
+  "descricao": "(público amplo)",
+  "local_texto": "Campo Grande – MS + 60 km",
+  "latitude": -20.4697,
+  "longitude": -54.6201,
+  "raio_km": 60,
+  "idade_min": 20,
+  "idade_max": 40
+ }
+}
